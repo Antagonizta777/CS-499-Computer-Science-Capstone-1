@@ -1,4 +1,4 @@
-# CS-499-Computer-Science-Capstone-1
+# CS-499-Computer-Science-Capstone-1 (Remember to edit this later)
 
 # CS-499 Computer Science Capstone ePortfolio
 
