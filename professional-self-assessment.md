@@ -127,4 +127,4 @@ start with stakeholder and requirement context, choose the simplest appropriate
 design, consider security and maintainability, automate meaningful checks, and
 communicate limitations honestly.
 
-[Back to the portfolio]({{ '/' | relative_url }})
+
