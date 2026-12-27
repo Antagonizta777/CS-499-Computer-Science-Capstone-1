@@ -1,0 +1,840 @@
+<meta name="robots" content="noindex">
+
+<script>
+  (function () {
+    var savedTheme = localStorage.getItem("portfolio-theme");
+    var preferredTheme = savedTheme ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", preferredTheme);
+  })();
+</script>
+
+<style>
+  :root {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    background: transparent;
+  }
+
+  body::before {
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.74)),
+      url("{{ '/assets/images/portfolio-background.jpg' | relative_url }}") center 35% / cover fixed;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: fixed;
+    z-index: -1;
+  }
+
+  html[data-theme="dark"] body,
+  html[data-theme="dark"] .page,
+  html[data-theme="dark"] .archive {
+    background: transparent;
+    color: #e8e8e8;
+  }
+
+  html[data-theme="dark"] body::before {
+    background:
+      linear-gradient(rgba(12, 16, 28, 0.78), rgba(12, 16, 28, 0.78)),
+      url("{{ '/assets/images/portfolio-background.jpg' | relative_url }}") center 35% / cover fixed;
+  }
+
+  html[data-theme="dark"] .masthead,
+  html[data-theme="dark"] .site-footer,
+  html[data-theme="dark"] .greedy-nav,
+  html[data-theme="dark"] .search-content,
+  html[data-theme="dark"] .sidebar {
+    background: #181818;
+  }
+
+  html[data-theme="dark"] .masthead {
+    border-bottom-color: #303030;
+  }
+
+  html[data-theme="dark"] .page__footer,
+  html[data-theme="dark"] .page__footer footer {
+    background: #181818;
+  }
+
+  #page-title a[href$="/professional-self-assessment/"]::before {
+    background: url("{{ '/assets/images/professional-self-assessment.jpg' | relative_url }}") center / cover;
+    border: 2px solid #e5e7eb;
+    border-radius: 50%;
+    content: "";
+    display: inline-block;
+    height: 3.5rem;
+    margin-right: 0.75rem;
+    vertical-align: middle;
+    width: 3.5rem;
+  }
+
+  html[data-theme="dark"] #page-title a[href$="/professional-self-assessment/"]::before {
+    border-color: #3a3a3a;
+  }
+
+  html[data-theme="dark"] a,
+  html[data-theme="dark"] .greedy-nav a,
+  html[data-theme="dark"] .greedy-nav .visible-links a {
+    color: #82aaff;
+  }
+
+  html[data-theme="dark"] a:hover,
+  html[data-theme="dark"] .greedy-nav a:hover {
+    color: #a8c7fa;
+  }
+
+  html[data-theme="dark"] .page__title,
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4,
+  html[data-theme="dark"] h5,
+  html[data-theme="dark"] h6,
+  html[data-theme="dark"] .page__meta,
+  html[data-theme="dark"] .toc {
+    color: #f1f1f1;
+  }
+
+  html[data-theme="dark"] blockquote,
+  html[data-theme="dark"] .notice,
+  html[data-theme="dark"] .notice--primary,
+  html[data-theme="dark"] .notice--info,
+  html[data-theme="dark"] .notice--warning,
+  html[data-theme="dark"] .notice--success,
+  html[data-theme="dark"] .notice--danger,
+  html[data-theme="dark"] table,
+  html[data-theme="dark"] table th,
+  html[data-theme="dark"] table td {
+    background: #1d1d1d;
+    border-color: #3a3a3a;
+  }
+
+  html[data-theme="dark"] code,
+  html[data-theme="dark"] pre,
+  html[data-theme="dark"] .highlighter-rouge {
+    background: #232323;
+  }
+
+  html[data-theme="dark"] hr {
+    border-top-color: #3a3a3a;
+  }
+
+  .project-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    margin: 1.5rem 0;
+  }
+
+  .section-heading {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .portfolio-interactions {
+    display: grid;
+    gap: 1rem;
+    grid-column: 1 / -1;
+  }
+
+  .portfolio-interactions[hidden] {
+    display: none;
+  }
+
+  .portfolio-control-group {
+    border: 1px solid #d7dbea;
+    border-radius: 0.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.75rem;
+  }
+
+  .portfolio-control-group legend {
+    font-weight: 800;
+    padding: 0 0.35rem;
+  }
+
+  .portfolio-control-group button {
+    background: #fff;
+    border: 1px solid #aab3cc;
+    border-radius: 999px;
+    color: #29324b;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.75rem;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .portfolio-control-group button:hover {
+    background: #e8eaff;
+    border-color: #5269c7;
+    color: #293b91;
+  }
+
+  .portfolio-control-group button[aria-pressed="true"] {
+    background: #5269c7;
+    border-color: #5269c7;
+    color: #fff;
+  }
+
+  .portfolio-control-group button[aria-pressed="true"]:hover {
+    background: #4057b4;
+    border-color: #4057b4;
+    color: #fff;
+  }
+
+  .portfolio-control-group button:focus-visible,
+  .project-card__details summary:focus-visible {
+    outline: 3px solid #82aaff;
+    outline-offset: 3px;
+  }
+
+  .portfolio-interactions__status {
+    margin: 0;
+    min-height: 1.5em;
+  }
+
+  .portfolio-hero {
+    border-left: 4px solid #5269c7;
+    display: grid;
+    gap: 0 1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin: 0 0 1.5rem;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+  }
+
+  .portfolio-hero__intro {
+    min-width: 0;
+  }
+
+  .portfolio-profile {
+    align-self: center;
+    border: 3px solid #e5e7eb;
+    border-radius: 50%;
+    grid-column: 2;
+    grid-row: 1;
+    height: clamp(5rem, 15vw, 7.5rem);
+    object-fit: cover;
+    width: clamp(5rem, 15vw, 7.5rem);
+  }
+
+  .portfolio-hero__eyebrow,
+  .project-card__category {
+    color: #5269c7;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .portfolio-hero h2 {
+    margin: 0 0 0.65rem;
+  }
+
+  .portfolio-hero p:not(.portfolio-hero__eyebrow) {
+    max-width: 42rem;
+  }
+
+  .portfolio-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    grid-column: 1 / -1;
+  }
+
+  .portfolio-hero__primary,
+  .portfolio-hero__secondary {
+    border-radius: 0.4rem;
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 800;
+    padding: 0.65rem 0.9rem;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .portfolio-hero__primary {
+    background: #5269c7;
+    color: #fff !important;
+  }
+
+  .portfolio-hero__primary:hover {
+    background: #4057b4;
+  }
+
+  .portfolio-hero__assessment-link {
+    align-items: center;
+    background: #f5c451;
+    border: 2px solid #b77900;
+    box-shadow: 0 3px 0 #9a6700;
+    color: #182449 !important;
+    display: inline-flex;
+    font-size: 1rem;
+    gap: 0.5rem;
+    padding: 0.75rem 1.1rem;
+    transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .portfolio-hero__assessment-link::after {
+    content: "›";
+    font-size: 1.35em;
+    line-height: 0.8;
+  }
+
+  .portfolio-hero__assessment-link:hover {
+    background: #f9d779;
+    box-shadow: 0 5px 0 #9a6700;
+    color: #182449 !important;
+    transform: translateY(-2px);
+  }
+
+  .portfolio-hero__secondary {
+    background: #fff;
+    color: #3346a0;
+    border: 1px solid #5269c7;
+  }
+
+  .portfolio-hero__secondary:hover {
+    background: #e8eaff;
+    color: #293b91;
+  }
+
+  .portfolio-hero__primary:focus-visible,
+  .portfolio-hero__secondary:focus-visible {
+    outline: 3px solid #82aaff;
+    outline-offset: 3px;
+  }
+
+  .portfolio-overview {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 0 2rem;
+  }
+
+  .portfolio-overview article {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #e5e7eb;
+    border-radius: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem;
+  }
+
+  .portfolio-overview strong {
+    color: #222;
+  }
+
+  .portfolio-overview span {
+    font-size: 0.82rem;
+  }
+
+  .portfolio-overview__assessment {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .portfolio-overview__assessment img {
+    border: 2px solid #e5e7eb;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .portfolio-overview__assessment div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .portfolio-assessment {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 2rem 0;
+    padding: 1.25rem;
+  }
+
+  .portfolio-assessment__image {
+    border: 3px solid #e5e7eb;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    object-fit: cover;
+  }
+
+  .portfolio-assessment__content {
+    min-width: 0;
+  }
+
+  .portfolio-assessment__content h2 {
+    margin-top: 0;
+  }
+
+  .project-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    color: #333;
+    max-width: 440px;
+    overflow: hidden;
+  }
+
+  .project-card[hidden],
+  .project-card__match[hidden] {
+    display: none;
+  }
+
+  .project-card.is-skill-match {
+    border-color: #5269c7;
+    box-shadow: 0 0 0 3px rgba(82, 105, 199, 0.28), 0 4px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  .project-card__image {
+    aspect-ratio: 16 / 9;
+    background: #e8eaff;
+    display: block;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .project-card__content {
+    padding: 1.25rem;
+  }
+
+  .project-card__content h3 {
+    color: #222;
+    margin-top: 0;
+  }
+
+  .project-card__content p {
+    margin-bottom: 1rem;
+  }
+
+  .project-card__match {
+    background: #e8eaff;
+    border-radius: 999px;
+    color: #3346a0;
+    display: table;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .project-card__details {
+    border-top: 1px solid #e5e7eb;
+    margin: 1rem 0;
+    padding-top: 0.75rem;
+  }
+
+  .project-card__details summary {
+    color: #4057b4;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .project-card__details p,
+  .project-card__details ul {
+    margin-bottom: 0;
+    margin-top: 0.75rem;
+  }
+
+  .project-card__details ul {
+    padding-left: 1.25rem;
+  }
+
+  .project-card__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+
+  .project-card__badge {
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .project-card__badge--language {
+    background: #e0f2fe;
+    color: #075985;
+  }
+
+  .project-card__badge--framework {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .project-card__badge--platform {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .project-card__link {
+    color: #5269c7;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  html[data-theme="dark"] .project-card {
+    background: #1d1d1d;
+    border-color: #3a3a3a;
+    color: #e8e8e8;
+  }
+
+  html[data-theme="dark"] .portfolio-control-group {
+    border-color: #484848;
+  }
+
+  html[data-theme="dark"] .portfolio-control-group button {
+    background: #262626;
+    border-color: #666;
+    color: #e8e8e8;
+  }
+
+  html[data-theme="dark"] .portfolio-control-group button:hover {
+    background: #303960;
+    border-color: #a8b7ff;
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .portfolio-control-group button[aria-pressed="true"] {
+    background: #5269c7;
+    border-color: #8193e3;
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .portfolio-control-group button[aria-pressed="true"]:hover {
+    background: #4057b4;
+    border-color: #a8b7ff;
+  }
+
+  html[data-theme="dark"] .project-card.is-skill-match {
+    border-color: #a8b7ff;
+    box-shadow: 0 0 0 3px rgba(168, 183, 255, 0.32), 0 4px 18px rgba(0, 0, 0, 0.2);
+  }
+
+  html[data-theme="dark"] .project-card__content h3 {
+    color: #f1f1f1;
+  }
+
+  html[data-theme="dark"] .project-card__match {
+    background: #303960;
+    color: #d8e0ff;
+  }
+
+  html[data-theme="dark"] .project-card__details {
+    border-top-color: #3a3a3a;
+  }
+
+  html[data-theme="dark"] .project-card__details summary {
+    color: #a8b7ff;
+  }
+
+  html[data-theme="dark"] .project-card__badge--language {
+    background: #12364a;
+    color: #bae6fd;
+  }
+
+  html[data-theme="dark"] .project-card__badge--framework {
+    background: #173923;
+    color: #bbf7d0;
+  }
+
+  html[data-theme="dark"] .project-card__badge--platform {
+    background: #49370e;
+    color: #fde68a;
+  }
+
+  html[data-theme="dark"] .project-card__link {
+    color: #a8b7ff;
+  }
+
+  html[data-theme="dark"] .portfolio-hero {
+    border-left-color: #a8b7ff;
+  }
+
+  html[data-theme="dark"] .portfolio-profile {
+    border-color: #3a3a3a;
+  }
+
+  html[data-theme="dark"] .portfolio-overview__assessment img,
+  html[data-theme="dark"] .portfolio-assessment__image {
+    border-color: #3a3a3a;
+  }
+
+  html[data-theme="dark"] .portfolio-hero__eyebrow,
+  html[data-theme="dark"] .project-card__category {
+    color: #a8b7ff;
+  }
+
+  html[data-theme="dark"] .portfolio-overview article,
+  html[data-theme="dark"] .portfolio-assessment {
+    background: #1d1d1d;
+    border-color: #3a3a3a;
+  }
+
+  html[data-theme="dark"] .portfolio-overview strong {
+    color: #f1f1f1;
+  }
+
+  html[data-theme="dark"] .portfolio-hero__secondary {
+    background: #1d1d1d;
+    border-color: #a8b7ff;
+    color: #d8e0ff;
+  }
+
+  html[data-theme="dark"] .portfolio-hero__assessment-link {
+    background: #facc15;
+    border-color: #fbbf24;
+    box-shadow: 0 3px 0 #a16207;
+    color: #182449 !important;
+  }
+
+  html[data-theme="dark"] .portfolio-hero__assessment-link:hover {
+    background: #fde68a;
+    box-shadow: 0 5px 0 #a16207;
+    color: #182449 !important;
+  }
+
+  html[data-theme="dark"] .portfolio-hero__secondary:hover {
+    background: #303960;
+    color: #fff;
+  }
+
+  .theme-toggle {
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    border-radius: 999px;
+    bottom: 1.25rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    color: #222;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.55rem 0.8rem;
+    position: fixed;
+    right: 1.25rem;
+    z-index: 1000;
+  }
+
+  .theme-toggle:hover {
+    background: #f2f2f2;
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 3px solid #82aaff;
+    outline-offset: 3px;
+  }
+
+  html[data-theme="dark"] .theme-toggle {
+    background: #262626;
+    border-color: #484848;
+    color: #f1f1f1;
+  }
+
+  html[data-theme="dark"] .theme-toggle:hover {
+    background: #303030;
+  }
+
+  .theme-toggle__icon {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  @media (max-width: 48em) {
+    .portfolio-overview {
+      grid-template-columns: 1fr;
+    }
+
+    .portfolio-assessment {
+      align-items: flex-start;
+    }
+
+    .portfolio-assessment__image {
+      height: 72px;
+      width: 72px;
+    }
+
+    .portfolio-hero {
+      padding-left: 1rem;
+    }
+
+    .portfolio-hero__actions {
+      grid-column: 1 / -1;
+    }
+
+    .theme-toggle__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var button = document.createElement("button");
+    var label = document.createElement("span");
+    var icon = document.createElement("span");
+
+    button.type = "button";
+    button.className = "theme-toggle";
+    button.setAttribute("aria-live", "polite");
+    icon.className = "theme-toggle__icon";
+    icon.setAttribute("aria-hidden", "true");
+    label.className = "theme-toggle__label";
+
+    function updateTheme(theme) {
+      var dark = theme === "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      button.setAttribute("aria-pressed", dark ? "true" : "false");
+      button.setAttribute(
+        "aria-label",
+        dark ? "Switch to light mode" : "Switch to dark mode"
+      );
+      icon.textContent = dark ? "☀" : "☾";
+      label.textContent = dark ? "Light mode" : "Dark mode";
+    }
+
+    updateTheme(document.documentElement.getAttribute("data-theme"));
+    button.appendChild(icon);
+    button.appendChild(label);
+    document.body.appendChild(button);
+
+    button.addEventListener("click", function () {
+      var currentTheme = document.documentElement.getAttribute("data-theme");
+      var nextTheme = currentTheme === "dark" ? "light" : "dark";
+      localStorage.setItem("portfolio-theme", nextTheme);
+      updateTheme(nextTheme);
+    });
+
+    var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    function followSystemTheme(event) {
+      if (!localStorage.getItem("portfolio-theme")) {
+        updateTheme(event.matches ? "dark" : "light");
+      }
+    }
+
+    if (systemTheme.addEventListener) {
+      systemTheme.addEventListener("change", followSystemTheme);
+    } else if (systemTheme.addListener) {
+      systemTheme.addListener(followSystemTheme);
+    }
+
+    var interactions = document.getElementById("portfolio-interactions");
+    var projectSection = document.getElementById("capstone-artifacts");
+    if (!interactions || !projectSection) {
+      return;
+    }
+
+    var cards = Array.prototype.slice.call(
+      projectSection.querySelectorAll(".project-card")
+    );
+    var categoryButtons = Array.prototype.slice.call(
+      interactions.querySelectorAll("[data-category-filter]")
+    );
+    var skillButtons = Array.prototype.slice.call(
+      interactions.querySelectorAll("[data-skill-filter]")
+    );
+    var status = document.getElementById("project-interaction-status");
+    var selectedCategory = "all";
+    var selectedSkill = "";
+
+    function updateProjects() {
+      var visibleCount = 0;
+      var matchingCount = 0;
+
+      cards.forEach(function (card) {
+        var categoryMatches =
+          selectedCategory === "all" ||
+          card.getAttribute("data-project-category") === selectedCategory;
+        var skills = (card.getAttribute("data-skills") || "").split(/\s+/);
+        var skillMatches = !selectedSkill || skills.indexOf(selectedSkill) !== -1;
+        var isMatch = categoryMatches && selectedSkill && skillMatches;
+
+        card.hidden = !categoryMatches;
+        card.classList.toggle("is-skill-match", Boolean(isMatch));
+        card.querySelector(".project-card__match").hidden = !isMatch;
+
+        if (categoryMatches) {
+          visibleCount += 1;
+        }
+        if (isMatch) {
+          matchingCount += 1;
+        }
+      });
+
+      if (selectedSkill) {
+        var selectedSkillButton = skillButtons.find(function (button) {
+          return button.getAttribute("data-skill-filter") === selectedSkill;
+        });
+        var skillLabel = selectedSkillButton
+          ? selectedSkillButton.textContent.trim()
+          : "selected skill";
+        status.textContent = matchingCount
+          ? matchingCount + " matching " +
+            (matchingCount === 1 ? "project" : "projects") +
+            " highlighted for " + skillLabel + "."
+          : "No visible projects match " + skillLabel + ".";
+      } else {
+        status.textContent =
+          visibleCount + (visibleCount === 1 ? " project shown." : " projects shown.");
+      }
+    }
+
+    categoryButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        selectedCategory = button.getAttribute("data-category-filter");
+        categoryButtons.forEach(function (item) {
+          item.setAttribute(
+            "aria-pressed",
+            item === button ? "true" : "false"
+          );
+        });
+        updateProjects();
+      });
+    });
+
+    skillButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        selectedSkill = button.getAttribute("data-skill-filter");
+        skillButtons.forEach(function (item) {
+          item.setAttribute(
+            "aria-pressed",
+            item === button ? "true" : "false"
+          );
+        });
+        updateProjects();
+      });
+    });
+
+    interactions.hidden = false;
+    updateProjects();
+  });
+</script>
