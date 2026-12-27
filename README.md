@@ -44,7 +44,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Open [http://127.0.0.1:4000/CS-499-Computer-Science-Capstone/](http://127.0.0.1:4000/CS-499-Computer-Science-Capstone/).
+Open [http://127.0.0.1:4000/CS-499-Computer-Science-Capstone/](http://127.0.0.1:4000/CS-499-Computer-Science-Capstone-1/).
 
 To build the site without starting the development server:
 
