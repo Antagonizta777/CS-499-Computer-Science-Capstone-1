@@ -6,7 +6,7 @@ An ePortfolio presenting a computer science capstone project through a CS-320
 code review, three completed enhancement narratives, and a professional
 self-assessment.
 
-**Live portfolio:** [antagonizta777.github.io/CS-499-Computer-Science-Capstone](https://antagonizta777.github.io/CS-499-Computer-Science-Capstone-1/)
+**Live portfolio:** [antagonizta777.github.io/CS-499-Computer-Science-Capstone-1](https://antagonizta777.github.io/CS-499-Computer-Science-Capstone-1/)
 
 ## Portfolio contents
 
